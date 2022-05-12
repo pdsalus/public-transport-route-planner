@@ -39,15 +39,13 @@ for row in range(0,9):
             a=data['stations']
 
             for i in a:
-                df = df.append({'name': i['name']}, 
-                               {'latitude': i['coordinate']['x']}, 
-                               {'longitude': i['coordinate']['y']})
+                df = df.append(pd.DataFrame([[i['name'], i['coordinate']['x'], i['coordinate']['y']]], columns=['name','latitude','longitude']))
                
 
                 
             #for i in a:            
-                #print(i['name'])
-                #print(i['coordinate']['x'])
-                #print(i['coordinate']['y'])
+             #   print(i['name'])
+           #     print(i['coordinate']['x'])
+            #    print(i['coordinate']['y'])
 
 
