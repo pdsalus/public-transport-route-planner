@@ -21,7 +21,7 @@ home = data1['from']['name']
 destination = data1['to']['name']
 
 
-class ConnectionInfo:
+class ConnectionInfo: # Displays the possible connections from the home location to the destination
     def __init__(self, station):
         urlbase = "http://transport.opendata.ch/v1/stationboard"
         self.url = urlbase + "?station=" + up.quote(station)
