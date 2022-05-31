@@ -31,7 +31,7 @@ class accese_api():
         return name
     
     
-    def check_if_in_db(self, name):
+    def check_if_in_db(name):
         locationurl = "http://transport.opendata.ch/v1/locations?query="
         name = accese_api().name_fix_for_api(name)
         response   = urlopen(locationurl+name)
@@ -43,7 +43,7 @@ class accese_api():
             return True
 
     #destination is a string (name) or (x,y) tuple coordinates
-    def conection_check(self, home, destination):
+    def conection_check(home, destination):
         connectionurl = "http://transport.opendata.ch/v1/connections?from="
         url_part_2 = "&to="
         home = accese_api().name_fix_for_api(home)
