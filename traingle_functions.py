@@ -21,9 +21,9 @@ class traingle():
         
         for i in range(2):
             x1, y1 = p1[0], p1[1]
-            x2, y2 = p2[0], p2[1] # initial data
+            x2, y2 = p2[0], p2[1]        # Initial data
             alp1   = np.pi / 9
-            alp2   = np.pi / 2 # initial data
+            alp2   = np.pi / 2           # Initial data
             if i   == 1:
                 alp1 = -alp1
                 
