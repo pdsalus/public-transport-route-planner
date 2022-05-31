@@ -22,7 +22,7 @@ class main_prog():
         
         
         if not(set_home_location):
-            home_location = input("Enter your home location in Switzerland: ")
+            home_location = input("Please enter your home location in Switzerland: ")
             set_home_location = True
             if qp.check(home_location):
                 print("Program closing")
@@ -33,17 +33,17 @@ class main_prog():
         # if exist continue
         
         if aa.check_if_in_db(home_location):
-            print("Home location found in data bank")
+            print("Your home location is found in our data bank")
         
         # if no
         else:
-            print("Home location not found in data bank, pleas input a diverent starting location (example a magior city close by)")
+            print("Your home location is not found in our data bank...\n Please input a different starting location (e.g. a mayor city near you)")
             set_home_location = False
             continue
         
         
         ####
-        destination = input("Enter desired destination somewhere in the neighbouring countries Europe (ES, DE, GB, IT, BE, LU, AT or NE): ")
+        destination = input("Please enter your desired destination somewhere around the borders of Switzerland and France (ES, DE, GB, IT, BE, LU, AT or NE): ")
         if qp.check(destination):
             print("Program closing")
             break
@@ -70,9 +70,9 @@ class main_prog():
         
         # User input to run the program again
         ########
-        run_again = bool(input("Woulde you like to search a new conection ('True'/'False')? "))
+        run_again = bool(input("Woulde you like to search a new connection ('True'/'False')? "))
         if run_again == True:
-            set_home_location = bool(input("Would you like to change home location ('True'/'False')? "))
+            set_home_location = bool(input("Would you like to change your home location ('True'/'False')? "))
             continue
         else:
             print("Program closing")
