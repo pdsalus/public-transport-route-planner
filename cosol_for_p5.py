@@ -75,10 +75,14 @@ class main_prog():
             elif result_timetable == "no conection with triangle found":
                 print("No travel sugestion could be found, for the travel between", home_location, "and", destination)
                 
-                run_again = bool(input("Woulde you like to search a new connection ('True'/'False')? "))
-                if run_again == True:
-                    set_home_location = bool(input("Would you like to change your home location ('True'/'False')? "))
-                    continue
+                run_again = input("Woulde you like to search a new connection ('T' for True) ('T'/'F')? ")
+                if run_again == 'T':
+                    check = input("Would you like to change your home location ('T' for True) ('T'/'F')? ")
+                    if check == 'T':
+                        set_home_location = False
+                        continue
+                    else:    
+                        continue
                 else:
                     print("Program closing")
                     break
