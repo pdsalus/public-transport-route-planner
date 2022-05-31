@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Created on Mon May 30 17:55:05 2022
 
-@author: piotr
-"""
+__author__     = "Salustowicz Piotr, Schlatter Prenuja, Tomic Kristina"
+__copyright__  = "Copyright 2022, the famous connection console"
+__credits__    = {"Piotr Salustowicz": ["Implementation"], "Prenuja Schlatter": ["Implementation"], "Tomic Kristina": ["Implementation"]}
+__license__    = "NO"
+__version__    = "1.2"
+__maintainer__ = "Salustowicz Piotr"
+__email__      = "saluspio@students.zhaw.ch"
+__status__     = "Waiting for review"
+
 from urllib.request import urlopen
 import json
 from traingle_functions import traingle as tra
@@ -33,10 +38,10 @@ class accese_api():
     
     def check_if_in_db(name):
         locationurl = "http://transport.opendata.ch/v1/locations?query="
-        name = accese_api().name_fix_for_api(name)
-        response   = urlopen(locationurl+name)
-        data1      = json.loads(response.read())
-        placemat   = data1['stations']
+        name        = accese_api().name_fix_for_api(name)
+        response    = urlopen(locationurl+name)
+        data1       = json.loads(response.read())
+        placemat    = data1['stations']
         if placemat == []:
             return False
         else:
@@ -45,13 +50,15 @@ class accese_api():
     #destination is a string (name) or (x,y) tuple coordinates
     def conection_check(home, destination):
         connectionurl = "http://transport.opendata.ch/v1/connections?from="
-        url_part_2 = "&to="
-        home = accese_api().name_fix_for_api(home)
+        url_part_2    = "&to="
+        home          = accese_api().name_fix_for_api(home)
+        
         if type(destination) == type("string"):
             destination = accese_api().name_fix_for_api(destination)
-            
-            response   = urlopen(connectionurl+home+url_part_2+destination)
-            data1      = json.loads(response.read())
+          
+            response    = urlopen(connectionurl+home+url_part_2+destination)
+            data1       = json.loads(response.read())
+                
             if data1['connections'] == []:
                 return "no connection"
             else:
@@ -63,15 +70,16 @@ class accese_api():
             #triangle bullshit
             #destination sind tupel (x,y)
             #home_cord mus aus dem namen home gefunden werden
-            response   = urlopen("http://transport.opendata.ch/v1/locations?query="+home)
-            data1      = json.loads(response.read())
-            placemat   = data1['stations']
+            response    = urlopen("http://transport.opendata.ch/v1/locations?query="+home)
+            data1       = json.loads(response.read())
+            placemat    = data1['stations']
             
-            home_cord = (360,360)
+            home_cord   = (360,360)
             
             for i in placemat:
-                x_home = i['coordinate']['x'] 
-                y_home = i['coordinate']['y']
+                x_home  = i['coordinate']['x'] 
+                y_home  = i['coordinate']['y']
+                
                 if x_home == 'null' or y_home == 'null':
                     continue
                 else:
@@ -87,16 +95,16 @@ class accese_api():
             keycity = pd.read_csv(name, header=None, index_col=0)
            
             name_keycity = "hold"
-            x_keycity = 0.0
-            y_keycity = 0.0
+            x_keycity    = 0.0
+            y_keycity    = 0.0
             
             list_points_in_triangle = []
             
             for i in range(457):
                 if keycity[4][i] == 'reachable':
                     name_keycity = keycity[1][i]
-                    x_keycity = float(keycity[2][i])
-                    y_keycity = float(keycity[2][i])
+                    x_keycity    = float(keycity[2][i])
+                    y_keycity    = float(keycity[2][i])
                     if tra.PointInTriangle((x_keycity, y_keycity), list_points_triangle[0], list_points_triangle[1], list_points_triangle[2]):
                         rest_trav_distance = tra.line_of_sight_calculation(destination, (x_keycity, y_keycity))
                         list_points_in_triangle.append((name_keycity ,x_keycity, y_keycity, rest_trav_distance))
@@ -115,7 +123,7 @@ class accese_api():
                     for tup in list_points_in_triangle:
                         
                         if small_holder > tup[3]:
-                            small_holder = tup[3]
+                            small_holder                     = tup[3]
                             tuple_with_smalest_distance_left = tup
                             
                     test_conection = accese_api().conection_check(home, tuple_with_smalest_distance_left[0])
@@ -124,7 +132,7 @@ class accese_api():
                         
                         list_points_in_triangle.remove(tuple_with_smalest_distance_left)
                         tuple_with_smalest_distance_left = ('a',1,2,34)
-                        small_holder = 9999999.99
+                        small_holder  = 9999999.99
                         continue
                     
                     else:
