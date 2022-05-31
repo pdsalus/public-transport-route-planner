@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
-"""
-Created on Mon May 30 22:17:55 2022
 
-@author: Prenuja Schlatter
-"""
+__author__     = "Salustowicz Piotr, Schlatter Prenuja, Tomic Kristina"
+__copyright__  = "Copyright 2022, the famous connection console"
+__credits__    = {"Piotr Salustowicz": ["Implementation"], "Prenuja Schlatter": ["Implementation"], "Tomic Kristina": ["Implementation"]}
+__license__    = "NO"
+__version__    = "1.2"
+__maintainer__ = "Salustowicz Piotr"
+__email__      = "saluspio@students.zhaw.ch"
+__status__     = "Waiting for review"
+
 import urllib.request as ur
 import urllib.parse as up
 from urllib.request import urlopen
@@ -15,21 +20,21 @@ import pandas as pd
 ssl._create_default_https_context = ssl._create_unverified_context
 
 response = urlopen("https://transport.opendata.ch/v1/connections?from=zurich&to=paris")
-data1 = json.loads(response.read())
+data1    = json.loads(response.read())
 
-home = data1['from']['name']
+home        = data1['from']['name']
 destination = data1['to']['name']
 
 
 class ConnectionInfo(): # Displays the possible connections from the home location to the destination
     def __init__(self, station):
-        urlbase = "http://transport.opendata.ch/v1/stationboard"
+        urlbase  = "http://transport.opendata.ch/v1/stationboard"
         self.url = urlbase + "?station=" + up.quote(station)
     
     def show_travel(self,home,destination, data1): # For each connection station, it determines the nextpossible connection including travel, departure and arrival time
         
-        x_home_coordinate = data1['from']['coordinate']['x']
-        y_home_coordinate = data1['from']['coordinate']['y']
+        x_home_coordinate        = data1['from']['coordinate']['x']
+        y_home_coordinate        = data1['from']['coordinate']['y']
         
 
         x_destination_coordinate = data1['to']['coordinate']['x']
@@ -45,14 +50,14 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
         print("")
         for i in range(len(data1['connections'])):
             travel_time = data1['connections'][i]['duration']
-            departure = data1['connections'][i]['from']['departureTimestamp']
-            arrival = data1['connections'][i]['to']['arrivalTimestamp']
+            departure   = data1['connections'][i]['from']['departureTimestamp']
+            arrival     = data1['connections'][i]['to']['arrivalTimestamp']
             print("Travel time for connection " + str(i+1) + ": " + str(travel_time))
             print("Departure: "+ str(time.ctime(departure)) + " / Arrival: "+ str(time.ctime(arrival)))
             print("***************************************************\n")
             
     def show_connection(self, number): # For each station, it shows the remaining seconds until departure
-        s = ur.urlopen(self.url).read().decode("utf-8")
+        s        = ur.urlopen(self.url).read().decode("utf-8")
 
         stations = json.loads(s)
 
@@ -62,10 +67,10 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
 
     def follow_up(self): #Build a database based on public transport se arch interfaces per country
         
-        country = input('Please enter the country of your Destination (ES, DE, GB, IT, BE, LU, AT or NE):')
+        country    = input('Please enter the country of your Destination (ES, DE, GB, IT, BE, LU, AT or NE):')
         
         print("Your destination is beyond the reachable cities and stations.")
-        if country == 'ES':
+        if country   == 'ES':
             print("Local trains/route in Spain can be looked up at https://www.renfe.com/es/en")
         elif country == 'DE':
             print("Local trains/route in Germany can be looked up at https://www.deutschebahn.com/en/")
