@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 Created on Mon May 30 09:54:59 2022
-
 @author: piotr
 """
 from prog_quit_check import quit_program as qp
@@ -19,7 +18,7 @@ class main_prog():
         print('Conections Console')
         print("(Input '9999' at any point to quit program)")
         
-        
+
         
         if not(set_home_location):
             home_location = input("Please enter your home location in Switzerland: ")
@@ -49,31 +48,60 @@ class main_prog():
             break
         #######
         #check if end destiantion in data base 
+        #if no
+        result_timetable = {}
+        if aa.conection_check(home_location, destination) == "no connection":
+            print("destination not in data base")
+            
+            x_destination = float(input("input x cordinate (long oder laat bin nicht sicher) of destination (as a singluar float number) (west is a negative number): "))
+            if qp.check(x_destination):
+                print("Program closing")
+                break
+            
+            y_destination = float(input("input y cordinate (long oder laat bin nicht sicher) of destination: "))
+            if qp.check(y_destination):
+                print("Program closing")
+                break
+            
+            destination_loc = (x_destination, y_destination)
+            result_timetable = aa.conection_check(home_location, destination_loc)
+            
+            
+            if result_timetable == "Error home Location not in system":
+                print("Data base error, position of home location could bot be found out")
+                print("pleas define home location new")
+                continue
+            
+            elif result_timetable == "no conection with triangle found":
+                print("No travel sugestion could be found, for the travel between", home_location, "and", destination)
+                
+                run_again = bool(input("Woulde you like to search a new connection ('True'/'False')? "))
+                if run_again == True:
+                    set_home_location = bool(input("Would you like to change your home location ('True'/'False')? "))
+                    continue
+                else:
+                    print("Program closing")
+                    break
         
         #if yes
+        else:
+            result_timetable = aa.conection_check(home_location, destination)
         
         
         
-        
-        
-        #if no 
-        #check if destination in black listed
-        
-        #if yes give rout out
-        
-        #if no 
-        #if destiantion in CH or FR give a destination close by (magor city or location)
-        #ask for x, y cordinates 
-        #find new rout and sugest + save in blacklisted
-        
+
         
         
         # User input to run the program again
         ########
-        run_again = bool(input("Woulde you like to search a new connection ('True'/'False')? "))
-        if run_again == True:
-            set_home_location = bool(input("Would you like to change your home location ('True'/'False')? "))
-            continue
+        run_again = input("Woulde you like to search a new connection ('True'/'False')? ")
+        if run_again == 'True':
+            check = input("Would you like to change your home location ('True'/'False')? ")
+            if check == 'True':
+                set_home_location = False
+                continue
+            else:    
+                continue
         else:
             print("Program closing")
             break
