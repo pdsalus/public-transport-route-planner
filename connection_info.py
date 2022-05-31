@@ -65,7 +65,7 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
         for entry in stations["stationboard"][:number]:
             print(entry["category"], entry["number"], "to", entry["to"], "in", round(entry["stop"]["departureTimestamp"] - time.time()), "seconds")
 
-    def follow_up(self): #Build a database based on public transport se arch interfaces per country
+    def follow_up(self): # Database based on public transport se arch interfaces per country, which leads the user to the website with transport information of the counrty
         
         country    = input('Please enter the country of your Destination (ES, DE, GB, IT, BE, LU, AT or NE):')
         
