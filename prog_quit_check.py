@@ -9,7 +9,7 @@ __maintainer__ = "Salustowicz Piotr"
 __email__      = "saluspio@students.zhaw.ch"
 __status__     = "Waiting for review"
 
-class quit_program():
+class quit_program():   # Function to quit at any time if '9999' is entered in the consule
     def check (inp):
         if inp == 9999 or inp == "9999":
             return True
