@@ -13,17 +13,17 @@ __status__     = "Waiting for review"
 import numpy as np
 
 class traingle():
-    def calc_triangel_points (p1, p2):   # Defines and returns all the corner points in the traingle
-        #p1 is a point of the triangle
+    def calc_triangel_points (p1, p2):    # Defines and returns all the corner points in the traingle
+                                          # p1 is a point of the triangle
         tri_point1 = p1
         tri_point2 = (0,0)
         tri_point3 = (0,0)
         
         for i in range(2):
             x1, y1 = p1[0], p1[1]
-            x2, y2 = p2[0], p2[1]        # Initial data
+            x2, y2 = p2[0], p2[1]          # Initial data
             alp1   = np.pi / 9
-            alp2   = np.pi / 2           # Initial data
+            alp2   = np.pi / 2             # Initial data
             if i   == 1:
                 alp1 = -alp1
                 
@@ -46,7 +46,7 @@ class traingle():
             
         return tri_point1, tri_point2, tri_point3
     
-    ####
+    
     def sign(self, p1, p2, p3):            # Subfunction for PointInTraingle
         return ((p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1]))
 
@@ -54,15 +54,14 @@ class traingle():
         d1, d2, d3       = 0.0, 0.0, 0.0
         has_neg, has_pos = False, False
 
-        d1 = traingle().sign(pt, v1, v2)
-        d2 = traingle().sign(pt, v2, v3)
-        d3 = traingle().sign(pt, v3, v1)
+        d1               = traingle().sign(pt, v1, v2)
+        d2               = traingle().sign(pt, v2, v3)
+        d3               = traingle().sign(pt, v3, v1)
 
         has_neg = ((d1 < 0) or (d2 < 0) or (d3 < 0))
         has_pos = ((d1 > 0) or (d2 > 0) or (d3 > 0))
 
         return not(has_neg and has_pos)
-    ####
     
     def line_of_sight_calculation (p1, p2): # Calculation of the distance between two points
         return np.round(np.sqrt((p2[0]-p1[0])**2+(p2[1]-p1[1])**2), 10)
