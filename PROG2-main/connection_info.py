@@ -50,7 +50,7 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
         
         print("Destination: "+ destination)
         print(x_destination_coordinate, y_destination_coordinate)
-        ########
+       
         procent = 0.0
         if destination_loc == (360,360):
             print("0% of travel way left")
@@ -59,7 +59,7 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
             distanze_home_station = tra.line_of_sight_calculation((float(x_home_coordinate), float(y_home_coordinate)), (float(x_destination_coordinate), float(y_destination_coordinate)))
             procent = (distanze_home_station/distanze_finnal_destination_home) * 100 - 100
             print(procent, "% of travel left")
-        ########
+  
         print("")
         for i in range(len(data1['connections'])):
             travel_time = data1['connections'][i]['duration']
@@ -68,10 +68,8 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
             print("Travel time for connection " + str(i+1) + ": " + str(travel_time))
             print("Departure: "+ str(time.ctime(departure)) + " / Arrival: "+ str(time.ctime(arrival)))
             print("***************************************************\n")
-        #####################
+    
         return np.round(procent, 0)
-            
-        ####################
             
     def show_connection(self, number): # For each station, it shows the remaining seconds until departure
         s        = ur.urlopen(self.url).read().decode("utf-8")
@@ -82,7 +80,7 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
         for entry in stations["stationboard"][:number]:
             print(entry["category"], entry["number"], "to", entry["to"], "in", round(entry["stop"]["departureTimestamp"] - time.time()), "seconds")
 
-    def follow_up(self): #Build a database based on public transport se arch interfaces per country
+    def follow_up(self): # Database based on public transport se arch interfaces per country, which leads the user to the website with transport information of the counrty
         
         country    = input('Please enter the country of your Destination (ES, DE, GB, IT, BE, LU, AT or NE):')
         
