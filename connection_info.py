@@ -21,6 +21,7 @@ import numpy as np
 
 ssl._create_default_https_context = ssl._create_unverified_context
 
+# FOR TEST
 response = urlopen("https://transport.opendata.ch/v1/connections?from=zurich&to=paris")
 data1    = json.loads(response.read())
 
@@ -53,12 +54,12 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
        
         procent = 0.0
         if destination_loc == (360,360):
-            print("0% of travel way left")
+            print("0% of the travel way is left")
         else:
             distanze_finnal_destination_home = tra.line_of_sight_calculation((float(x_home_coordinate), float(y_home_coordinate)), destination_loc)
             distanze_home_station = tra.line_of_sight_calculation((float(x_home_coordinate), float(y_home_coordinate)), (float(x_destination_coordinate), float(y_destination_coordinate)))
             procent = (distanze_home_station/distanze_finnal_destination_home) * 100 - 100
-            print(procent, "% of travel left")
+            print(procent, "% of the travel way is left")
   
         print("")
         for i in range(len(data1['connections'])):
@@ -105,7 +106,10 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
             print('The country is not recognizable... \nPlease choose from the given list.')
             ConnectionInfo().follow_up()
 
+# TEST
+"""
 c = ConnectionInfo(destination)
-#c.show_travel(home, destination)
-#c.show_connection(5)
-#c.follow_up()
+c.show_travel(home, destination)
+c.show_connection(5)
+c.follow_up()
+"""
