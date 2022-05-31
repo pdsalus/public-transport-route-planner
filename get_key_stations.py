@@ -190,16 +190,13 @@ class KeyStation():
                 keystation['country'][i] = 'NE'
                 i += 1
             else:
-                keystation['country'][i] = 'NONE'  # For further use the 'NONE' countries were manually
+                keystation['country'][i] = 'NONE'  # For further use the 'NONE' countries were manually added
                 i += 1
         # =============================================================================
                 
         # Save df 'keystation' as csv-file
         # =============================================================================
-        keystation.to_csv('keystations.csv', index = False) # For further use the 'NONE' countries were manually
+        keystation.to_csv('keystations.csv', index = False) # For further use the 'NONE' countries were manually added
         # =============================================================================
         
         return 0
-        
-    
-    
