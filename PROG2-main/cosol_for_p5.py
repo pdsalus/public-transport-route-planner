@@ -61,6 +61,7 @@ class main_prog():
         if qp.check(destination):
             print("Program closing")
             break
+        print()
         #######
         #check if end destiantion in data base 
         #if no
@@ -74,11 +75,13 @@ class main_prog():
             if qp.check(x_destination):
                 print("Program closing")
                 break
+            print()
             
             y_destination    = float(input("Please input the longitude-cordinate \n As a singluar float number (e.g. west is a negative number): "))
             if qp.check(y_destination):
                 print("Program closing")
                 break
+            print()
             
             destination_loc  = (x_destination, y_destination)
             result_timetable = aa.conection_check(home_location, destination_loc)
