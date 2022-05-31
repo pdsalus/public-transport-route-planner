@@ -19,7 +19,7 @@ from get_key_stations import KeyStation as ks
 class accese_api():
         
     #self.connectionurl = "http://transport.opendata.ch/v1/connections?from="
-    def name_fix_for_api(self, name):
+    def name_fix_for_api(self, name):                   # Cleans the users input for the api request
         name       = name.replace(' ', '%20')
         name       = name.replace('é', 'e')
         name       = name.replace('ê', 'e')
@@ -37,7 +37,7 @@ class accese_api():
         return name
     
     
-    def check_if_in_db(name):
+    def check_if_in_db(name):                           # Checks if the users input exists
         locationurl = "http://transport.opendata.ch/v1/locations?query="
         name        = accese_api().name_fix_for_api(name)
         response    = urlopen(locationurl+name)
@@ -48,8 +48,8 @@ class accese_api():
         else:
             return True
 
-    #destination is a string (name) or (x,y) tuple coordinates
-    def conection_check(home, destination):
+    # 'destination' in function is a string (name) or (x,y) tuple coordinates
+    def conection_check(home, destination):             # Checks if there is a connection between home location and desired destination
         connectionurl = "http://transport.opendata.ch/v1/connections?from="
         url_part_2    = "&to="
         home          = accese_api().name_fix_for_api(home)
@@ -71,11 +71,11 @@ class accese_api():
                 return data1
             
         else:
-            #check if in black box data else
-            
-            #triangle bullshit
-            #destination sind tupel (x,y)
-            #home_cord mus aus dem namen home gefunden werden
+            # If the connections does not exists with api request, it looks the destination up in the black box
+            # Calls the triangle calculation, when there is no connection over the api request
+                
+            # The 'destination' is a tupel ( with x,y coordinates)
+            # The home location is taken out from the csv-file "key_station_result.csv"
             response    = urlopen("http://transport.opendata.ch/v1/locations?query="+home)
             data1       = json.loads(response.read())
             placemat    = data1['stations']
@@ -153,6 +153,8 @@ class accese_api():
                     else:
                         a = False
                         return test_conection
+                
+# TEST                
 """
 p1 = "zurich"
 p2 = (50,50)
