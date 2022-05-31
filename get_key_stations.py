@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Created on Mon Apr 25 16:53:24 2022
 
-@author: piotr
-"""
+__author__     = "Salustowicz Piotr, Schlatter Prenuja, Tomic Kristina"
+__copyright__  = "Copyright 2022, the famous connection console"
+__credits__    = {"Piotr Salustowicz": ["Implementation"], "Prenuja Schlatter": ["Implementation"], "Tomic Kristina": ["Implementation"]}
+__license__    = "NO"
+__version__    = "1.2"
+__maintainer__ = "Salustowicz Piotr"
+__email__      = "saluspio@students.zhaw.ch"
+__status__     = "Waiting for review"
+
 
 import pandas as pd
 import json
