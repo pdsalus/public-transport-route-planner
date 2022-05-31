@@ -61,42 +61,31 @@ class ConnectionInfo:
 
     def follow_up(self,destination, country):
         
-        name    = "KeyCity_without space_.csv"
-        keycity = pd.read_csv(name, header=None, index_col=0)
-        keycity = keycity.fillna(' ')
-        keycity_list = keycity.values.tolist()
-
-        ES_list = keycity_list[0][0:12]
-        DE_list = keycity_list[1][0:100]
-        GB_list = keycity_list[2]
-        IT_list = keycity_list[3][0:40]
-        BE_list = keycity_list[4][0:71]
-        LU_list = keycity_list[5][0:12]
-        AT_list = keycity_list[6][0:107]
-        NE_list = keycity_list[7][0:10]
+        name       = "keystations.csv"
+        key_station = pd.read_csv(name, header=0, index_col=0)
         
         print("Your destination is beyond the reachable cities and stations.")
-        if country == 'ES' and destination not in ES_list:
+        if country == 'ES' and destination not in key_station['name']:
             print("Local trains/route in Spain can be looked up at https://www.renfe.com/es/en")
-        elif country == 'DE' and destination not in DE_list:
+        elif country == 'DE' and destination not in key_station['name']:
             print("Local trains/route in Germany can be looked up at https://www.deutschebahn.com/en/")
-        elif country == 'GB' and destination not in GB_list:
+        elif country == 'GB' and destination not in key_station['name']:
             print("Local trains/route in Great Britain can be looked up at https://www.nationalrail.co.uk/")
-        elif country == 'IT' and destination not in IT_list:
+        elif country == 'IT' and destination not in key_station['name']:
             print("Local trains/route in Italy can be looked up at https://www.trenitalia.com/en.html")
-        elif country == 'BE' and destination not in BE_list:
+        elif country == 'BE' and destination not in key_station['name']:
             print("Local trains/route in Belgium can be looked up at https://www.belgiantrain.be/en")
-        elif country == 'LU' and destination not in LU_list:
+        elif country == 'LU' and destination not in key_station['name']:
             print("Local trains/route in Luxembourg can be looked up at https://www.cfl.lu/en-gb")
-        elif country == 'AT' and destination not in AT_list:
+        elif country == 'AT' and destination not in key_station['name']:
             print("Local trains/route in Austria can be looked up at https://www.oebb.at/en/")
-        elif country == 'NE' and destination not in NE_list:
+        elif country == 'NE' and destination not in key_station['name']:
             print("Local trains/route in Netherlands can be looked up at https://www.ns.nl/en/")
-    
+        elif country == 'NONE':
+            print(input(''))
 
 
 c = ConnectionInfo(destination)
-c.show_travel(home, destination)
-c.show_connection(5)
+#c.show_travel(home, destination)
+#c.show_connection(5)
 c.follow_up('Leptir', 'ES')
-
