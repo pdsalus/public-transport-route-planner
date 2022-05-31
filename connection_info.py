@@ -26,7 +26,7 @@ class ConnectionInfo:
         urlbase = "http://transport.opendata.ch/v1/stationboard"
         self.url = urlbase + "?station=" + up.quote(station)
     
-    def show_travel(self,home,destination):
+    def show_travel(self,home,destination): # For each connection station, it determines the nextpossible connection including travel, departure and arrival time
         
         x_home_coordinate = data1['from']['coordinate']['x']
         y_home_coordinate = data1['from']['coordinate']['y']
@@ -50,7 +50,7 @@ class ConnectionInfo:
             print("Departure: "+ str(time.ctime(departure)) + " / Arrival: "+ str(time.ctime(arrival)))
             print("***************************************************\n")
             
-    def show_connection(self, number):
+    def show_connection(self, number): # For each station, it shows the remaining seconds until departure
         s = ur.urlopen(self.url).read().decode("utf-8")
 
         stations = json.loads(s)
@@ -59,33 +59,28 @@ class ConnectionInfo:
         for entry in stations["stationboard"][:number]:
             print(entry["category"], entry["number"], "to", entry["to"], "in", round(entry["stop"]["departureTimestamp"] - time.time()), "seconds")
 
-    def follow_up(self,destination, country):
-        
-        name       = "keystations.csv"
-        key_station = pd.read_csv(name, header=0, index_col=0)
+    def follow_up(self, country): #Build a database based on public transport se arch interfaces per country
         
         print("Your destination is beyond the reachable cities and stations.")
-        if country == 'ES' and destination not in key_station['name']:
+        if country == 'ES':
             print("Local trains/route in Spain can be looked up at https://www.renfe.com/es/en")
-        elif country == 'DE' and destination not in key_station['name']:
+        elif country == 'DE':
             print("Local trains/route in Germany can be looked up at https://www.deutschebahn.com/en/")
-        elif country == 'GB' and destination not in key_station['name']:
+        elif country == 'GB':
             print("Local trains/route in Great Britain can be looked up at https://www.nationalrail.co.uk/")
-        elif country == 'IT' and destination not in key_station['name']:
+        elif country == 'IT':
             print("Local trains/route in Italy can be looked up at https://www.trenitalia.com/en.html")
-        elif country == 'BE' and destination not in key_station['name']:
+        elif country == 'BE':
             print("Local trains/route in Belgium can be looked up at https://www.belgiantrain.be/en")
-        elif country == 'LU' and destination not in key_station['name']:
+        elif country == 'LU':
             print("Local trains/route in Luxembourg can be looked up at https://www.cfl.lu/en-gb")
-        elif country == 'AT' and destination not in key_station['name']:
+        elif country == 'AT':
             print("Local trains/route in Austria can be looked up at https://www.oebb.at/en/")
-        elif country == 'NE' and destination not in key_station['name']:
+        elif country == 'NE':
             print("Local trains/route in Netherlands can be looked up at https://www.ns.nl/en/")
-        elif country == 'NONE':
-            print(input(''))
 
 
 c = ConnectionInfo(destination)
 #c.show_travel(home, destination)
 #c.show_connection(5)
-c.follow_up('Leptir', 'ES')
+#c.follow_up('ES')
