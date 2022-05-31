@@ -86,7 +86,6 @@ class main_prog():
                 else:
                     print("Program closing")
                     break
-        
         #if yes
         else:
             result_timetable = aa.conection_check(home_location, destination)
