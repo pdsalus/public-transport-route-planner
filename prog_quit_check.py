@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Created on Mon May 30 10:07:56 2022
+__author__     = "Salustowicz Piotr, Schlatter Prenuja, Tomic Kristina"
+__copyright__  = "Copyright 2022, the famous connection console"
+__credits__    = {"Piotr Salustowicz": ["Implementation"], "Prenuja Schlatter": ["Implementation"], "Tomic Kristina": ["Implementation"]}
+__license__    = "NO"
+__version__    = "1.2"
+__maintainer__ = "Salustowicz Piotr"
+__email__      = "saluspio@students.zhaw.ch"
+__status__     = "Waiting for review"
 
-@author: piotr
-"""
 class quit_program():
     def check (inp):
         if inp == 9999 or inp == "9999":
