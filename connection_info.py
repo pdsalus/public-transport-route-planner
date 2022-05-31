@@ -21,12 +21,12 @@ home = data1['from']['name']
 destination = data1['to']['name']
 
 
-class ConnectionInfo: # Displays the possible connections from the home location to the destination
+class ConnectionInfo(): # Displays the possible connections from the home location to the destination
     def __init__(self, station):
         urlbase = "http://transport.opendata.ch/v1/stationboard"
         self.url = urlbase + "?station=" + up.quote(station)
     
-    def show_travel(self,home,destination): # For each connection station, it determines the nextpossible connection including travel, departure and arrival time
+    def show_travel(self,home,destination, data1): # For each connection station, it determines the nextpossible connection including travel, departure and arrival time
         
         x_home_coordinate = data1['from']['coordinate']['x']
         y_home_coordinate = data1['from']['coordinate']['y']
@@ -35,6 +35,7 @@ class ConnectionInfo: # Displays the possible connections from the home location
         x_destination_coordinate = data1['to']['coordinate']['x']
         y_destination_coordinate = data1['to']['coordinate']['y']
         
+        print('\n')
         print("Home: " + home)
         print(x_home_coordinate, y_home_coordinate)
         
@@ -59,7 +60,9 @@ class ConnectionInfo: # Displays the possible connections from the home location
         for entry in stations["stationboard"][:number]:
             print(entry["category"], entry["number"], "to", entry["to"], "in", round(entry["stop"]["departureTimestamp"] - time.time()), "seconds")
 
-    def follow_up(self, country): #Build a database based on public transport se arch interfaces per country
+    def follow_up(self): #Build a database based on public transport se arch interfaces per country
+        
+        country = input('Please enter the country of your Destination (ES, DE, GB, IT, BE, LU, AT or NE):')
         
         print("Your destination is beyond the reachable cities and stations.")
         if country == 'ES':
@@ -78,9 +81,11 @@ class ConnectionInfo: # Displays the possible connections from the home location
             print("Local trains/route in Austria can be looked up at https://www.oebb.at/en/")
         elif country == 'NE':
             print("Local trains/route in Netherlands can be looked up at https://www.ns.nl/en/")
-
+        else:
+            print('The country is not recognizable... Please choose from the given list.')
+            ConnectionInfo().follow_up()
 
 c = ConnectionInfo(destination)
 #c.show_travel(home, destination)
 #c.show_connection(5)
-#c.follow_up('ES')
+#c.follow_up()
