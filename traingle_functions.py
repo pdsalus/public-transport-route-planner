@@ -30,8 +30,8 @@ class traingle():
         
             x3 = (1 / (a3**2)) * ((u * RHS1) - (v * RHS2))
             y3 = (1 / (a3**2)) * ((v * RHS1) + (u * RHS2))
-            x3 = np.round(x3, 6)
-            y3 = np.round(y3, 6)
+            x3 = np.round(x3, 10)
+            y3 = np.round(y3, 10)
             if i == 1:
                 tri_point3 = (x3, y3)
             else:
@@ -59,4 +59,4 @@ class traingle():
     ####
     
     def line_of_sight_calculation (p1, p2):
-        return np.round(np.sqrt((p2[0]-p1[0])**2+(p2[1]-p1[1])**2), 6)
+        return np.round(np.sqrt((p2[0]-p1[0])**2+(p2[1]-p1[1])**2), 10)
