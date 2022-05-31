@@ -88,16 +88,16 @@ class main_prog():
             result_timetable = aa.conection_check(home_location, destination)
         
         
-        
+        print(result_timetable)
 
         
         
         # User input to run the program again
         ########
-        run_again = input("Woulde you like to search a new connection ('True'/'False')? ")
-        if run_again == 'True':
-            check = input("Would you like to change your home location ('True'/'False')? ")
-            if check == 'True':
+        run_again = input("Woulde you like to search a new connection ('T' for True) ('T'/'F')? ")
+        if run_again == 'T':
+            check = input("Would you like to change your home location ('T' for True) ('T'/'F')? ")
+            if check == 'T':
                 set_home_location = False
                 continue
             else:    
