@@ -4,22 +4,13 @@
 Created on Mon May 30 09:54:59 2022
 @author: piotr
 """
-
-__author__ = "Piotr Salustowicz, Prenuja Schlatter, Tomic Kristina"
-__copyright__ = "Copyright 2022, Team_2"
-__credits__ = {"Piotr Salustowicz": ["Class structure", "Generating data for plots"], "Prenuja Schlatter": ["Generating data for plots"], "Tomic Kristina": ["Merging from different files", "Unify code", "Commenting"]}
-__license__ = "NO"
-__version__ = "1.0"
-__maintainer__ = "Tomic Kristina"
-__email__ = "tomickri@students.zhaw.ch"
-__status__ = "Working"
-
-
-
-
-
 from prog_quit_check import quit_program as qp
 from location_connection_url import accese_api as aa
+from connection_info import ConnectionInfo
+import ssl
+
+ssl._create_default_https_context = ssl._create_unverified_context
+
 
 class main_prog():
     
@@ -29,7 +20,7 @@ class main_prog():
         #initial console
         #########
         print()
-        print('Conections Console')
+        print('Welcome to the famous "Connections Console"')
         print("(Input '9999' at any point to quit program)")
         
 
@@ -65,14 +56,14 @@ class main_prog():
         #if no
         result_timetable = {}
         if aa.conection_check(home_location, destination) == "no connection":
-            print("destination not in data base")
+            print("Your Destination is not in the data base")
             
-            x_destination = float(input("input x cordinate (long oder laat bin nicht sicher) of destination (as a singluar float number) (west is a negative number): "))
+            x_destination = float(input("Please input the x-cordinate of destination. \n As a singluar float number (e.g. west is a negative number): "))
             if qp.check(x_destination):
                 print("Program closing")
                 break
             
-            y_destination = float(input("input y cordinate (long oder laat bin nicht sicher) of destination: "))
+            y_destination = float(input("Please input the y-cordinate \n As a singluar float number (e.g. south is a negative number)"))
             if qp.check(y_destination):
                 print("Program closing")
                 break
@@ -103,11 +94,15 @@ class main_prog():
         #if yes
         else:
             result_timetable = aa.conection_check(home_location, destination)
-        
-        
         print(result_timetable)
-
         
+        data1       = result_timetable
+        home        = data1['from']['name']
+        destination = data1['to']['name']
+        
+        c = ConnectionInfo(destination)
+        c.show_travel(home, destination, data1)
+        c.show_connection(5)
         
         # User input to run the program again
         ########
@@ -122,4 +117,5 @@ class main_prog():
         else:
             print("Program closing")
             break
+
 main_prog()
