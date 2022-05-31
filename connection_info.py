@@ -82,7 +82,7 @@ class ConnectionInfo(): # Displays the possible connections from the home locati
         elif country == 'NE':
             print("Local trains/route in Netherlands can be looked up at https://www.ns.nl/en/")
         else:
-            print('The country is not recognizable... Please choose from the given list.')
+            print('The country is not recognizable... \nPlease choose from the given list.')
             ConnectionInfo().follow_up()
 
 c = ConnectionInfo(destination)
