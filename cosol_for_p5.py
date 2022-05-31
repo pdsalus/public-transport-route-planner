@@ -4,6 +4,20 @@
 Created on Mon May 30 09:54:59 2022
 @author: piotr
 """
+
+__author__ = "Piotr Salustowicz, Prenuja Schlatter, Tomic Kristina"
+__copyright__ = "Copyright 2022, Team_2"
+__credits__ = {"Piotr Salustowicz": ["Class structure", "Generating data for plots"], "Prenuja Schlatter": ["Generating data for plots"], "Tomic Kristina": ["Merging from different files", "Unify code", "Commenting"]}
+__license__ = "NO"
+__version__ = "1.0"
+__maintainer__ = "Tomic Kristina"
+__email__ = "tomickri@students.zhaw.ch"
+__status__ = "Working"
+
+
+
+
+
 from prog_quit_check import quit_program as qp
 from location_connection_url import accese_api as aa
 
